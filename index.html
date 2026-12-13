@@ -588,13 +588,7 @@ dialog.reader[open]{animation:readerIn .35s cubic-bezier(.2,.8,.2,1)}
 .frame.sheet{margin-top:clamp(40px,8vw,120px)}
 .svc,.cred,.note-card,.impact .stat,.step,:root[data-theme="dark"] .impact .stat{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;border-top:1px solid color-mix(in srgb,var(--blue) 35%,transparent)!important}
 .svc:hover,.cred:hover,.note-card:hover,.impact .stat:hover,.step:hover,:root[data-theme="dark"] .tilt:hover{box-shadow:none!important;background:transparent!important}
-/* walkthrough zoom */
 #me{filter:none!important;-webkit-mask:linear-gradient(to bottom,#000 82%,transparent);mask:linear-gradient(to bottom,#000 82%,transparent)}
-.zoomer{transform-origin:50% 40%;will-change:transform,opacity}
-.zoom-hud{position:fixed;right:clamp(12px,2vw,26px);top:50%;translate:0 -50%;z-index:40;display:grid;gap:10px}
-.zoom-hud a{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:transform .3s,background .3s;display:block}
-.zoom-hud a.on{background:var(--blue);transform:scale(1.7);box-shadow:0 0 12px var(--glow)}
-@media (max-width:860px){.zoom-hud{display:none}}
 :root{--glow:rgba(31,111,235,.35);--star:#5D6886}
 .cosmos{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--ground)}
 :root[data-theme="dark"] .cosmos{background:radial-gradient(1400px 900px at 75% -15%,#0D1D4D 0%,transparent 60%),radial-gradient(900px 700px at -10% 110%,#120B33 0%,transparent 60%),var(--ground)}
@@ -1839,15 +1833,6 @@ footer.site a:hover{color:var(--blue-ink)}
     const par = [];
     parSel.forEach(([q,f]) => document.querySelectorAll(q).forEach(el => { if(!el.closest("#anatomy")){ el.dataset.par = f; par.push([el,f]); } }));
     let loaded = false;
-    const hud = document.createElement("nav"); hud.className = "zoom-hud"; hud.setAttribute("aria-label","Sections");
-    [...document.querySelectorAll("section.page[id]")].forEach(x => { const l = document.createElement("a"); const label = x.getAttribute("aria-label") || x.id; l.href = "#"+x.id; l.title = label; l.setAttribute("aria-label", label); l.dataset.id = x.id; hud.appendChild(l); });
-    document.body.appendChild(hud);
-    function hudMark(){
-      let cur = null; const mid = innerHeight*.45;
-      hud.querySelectorAll("a").forEach(l => { const t = document.getElementById(l.dataset.id); if(t && t.getBoundingClientRect().top < mid) cur = l; });
-      if(!cur) cur = hud.firstChild;
-      hud.querySelectorAll("a").forEach(l => l.classList.toggle("on", l === cur));
-    }
     function frame(time){
       // ease pointer
       tx += (px - tx)*.08; ty += (py - ty)*.08;
@@ -1868,26 +1853,6 @@ footer.site a:hover{color:var(--blue-ink)}
       sy = scrollY;
       if(reduce || !loaded) return;
       const vh = innerHeight, mob = small();
-      const homeFrame = document.querySelector(".frame:not(.sheet)");
-      if(homeFrame){
-        const h = Math.min(1, sy/(vh*.9));
-        homeFrame.classList.add("zoomer");
-        homeFrame.style.transform = h > 0 ? `scale(${(1 + h*(mob ? .25 : .45)).toFixed(4)})` : "";
-        homeFrame.style.opacity = h > 0 ? Math.max(0, 1 - h*1.7).toFixed(3) : "";
-      }
-      sheets.concat(impact ? [impact] : []).forEach(sh => {
-        sh.classList.add("zoomer");
-        const r = sh.getBoundingClientRect();
-        const pin = Math.max(0, Math.min(1, (vh - r.top) / (vh*.8)));
-        const kin = 1 - (1 - pin)*(1 - pin);
-        const pout = Math.max(0, Math.min(1, (vh*.35 - r.bottom) / (vh*.35)));
-        let sc = 1, op = 1;
-        if(kin < 1){ sc = (mob ? .82 : .6) + (mob ? .18 : .4)*kin; op = Math.min(1, kin*1.4); }
-        if(pout > 0){ sc = 1 + pout*(mob ? .2 : .4); op = 1 - pout; }
-        sh.style.transform = sc === 1 ? "" : `scale(${sc.toFixed(4)})`;
-        sh.style.opacity = op >= .999 ? "" : op.toFixed(3);
-      });
-      hudMark();
       if(mob) return;
       par.forEach(([el,f]) => {
         const r = el.getBoundingClientRect();
