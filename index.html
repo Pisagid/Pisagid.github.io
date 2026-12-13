@@ -85,7 +85,7 @@ p{margin:0}
 
 /* ---------- frame + nav ---------- */
 .stage{padding:clamp(10px,2vw,28px) max(12px, env(safe-area-inset-right, 0px)) 28px max(12px, env(safe-area-inset-left, 0px));position:relative}
-.frame{max-width:var(--max);margin:0 auto;position:relative;background:var(--frame);border-radius:clamp(22px,3vw,36px);box-shadow:var(--shadow-lg);isolation:isolate;min-height:min(860px,calc(100vh - 56px));display:flex;flex-direction:column;overflow:hidden}
+.frame{max-width:var(--max);margin:0 auto;position:relative;background:var(--frame);border-radius:clamp(22px,3vw,36px);box-shadow:var(--shadow-lg);isolation:isolate;min-height:min(860px,calc(100vh - 56px));display:flex;flex-direction:column;overflow:hidden;overflow:clip}
 body.loading .frame{transform:scale(.97) translateY(20px);opacity:0}
 .frame{transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s, opacity .6s .15s}
 .orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb,var(--ground) 70%, #9fb1d4) 75%);animation:float 9s ease-in-out infinite;z-index:0}
@@ -581,6 +581,55 @@ dialog.reader[open]{animation:readerIn .35s cubic-bezier(.2,.8,.2,1)}
 .r-body p,.r-body li{color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
 .r-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
 
+/* ---------- exploded view ---------- */
+.anat{position:relative;height:240vh}
+.anat-sticky{position:sticky;top:84px;height:calc(100vh - 110px);min-height:560px;display:grid;grid-template-columns:minmax(260px,.75fr) 1.6fr;gap:clamp(16px,3vw,40px);align-items:center}
+.anat-sticky>*{min-width:0}
+.anat-copy{display:grid;gap:14px;justify-items:start}
+.anat-copy h2{font-size:clamp(2rem,3.8vw,3rem);font-weight:800}
+.anat-copy p{color:var(--muted);max-width:38ch}
+.anat-ctl{display:flex;align-items:center;gap:14px;margin-top:6px}
+.anat-meter{width:120px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.anat-meter i{display:block;height:100%;width:0;background:var(--blue);border-radius:6px}
+.anat-stage{position:relative;height:100%;perspective:1800px;perspective-origin:40% 30%}
+.anat-floor{position:absolute;left:34%;top:calc(var(--fy,54%) + 4%);width:min(380px,30vw);aspect-ratio:2.2;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ink) 18%,transparent),transparent);filter:blur(6px)}
+.anat-stack{position:absolute;left:34%;top:var(--sy,54%);width:min(250px,20vw);aspect-ratio:1;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-40deg)}
+.plate{position:absolute;inset:0;border-radius:24px;transform:translateZ(calc(var(--z,0) * 1px));transform-style:preserve-3d;display:grid;place-items:center;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 16%,var(--card)),color-mix(in srgb,var(--c) 6%,var(--card)));
+  border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);
+  box-shadow:0 1px 0 1px color-mix(in srgb,var(--c) 30%,transparent),10px 10px 0 -2px color-mix(in srgb,var(--c) 22%,var(--card)),24px 30px 40px -18px rgba(14,27,61,.35);
+  transition:box-shadow .3s, border-color .3s}
+.plate svg{width:62%;height:62%}
+.plate::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.55),transparent 45%);pointer-events:none;opacity:.6}
+.p-cloud{--c:#0E1B3D}.p-data{--c:#13895A}.p-flow{--c:#C27B07}.p-bi{--c:#7A4BD8}.p-ui{--c:#1F6FEB}
+:root[data-theme="dark"] .p-cloud{--c:#8FB6FF}
+:root[data-theme="dark"] .plate::after{opacity:.12}
+.plate.hot{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent),10px 10px 0 -2px color-mix(in srgb,var(--c) 30%,var(--card)),24px 30px 50px -14px rgba(14,27,61,.45)}
+.anat-labels{list-style:none;margin:0;padding:0;position:absolute;left:62%;right:0;top:0;bottom:0;pointer-events:none}
+.alab{position:absolute;left:0;right:0;top:0;display:flex;gap:12px;align-items:flex-start;transform:translateY(calc(var(--ly,0) * 1px - 50%));opacity:var(--lo,0);pointer-events:auto;cursor:default;max-width:320px}
+.alab::before{content:"";position:absolute;right:100%;top:14px;width:clamp(30px,6vw,90px);border-top:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);margin-right:6px}
+.alab .an{flex-shrink:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow);font-family:var(--mono);font-size:11px;font-weight:500;color:var(--blue-ink)}
+.alab b{font-family:var(--display);font-size:1.05rem}
+.alab small{display:block;font-family:var(--mono);font-size:11px;color:var(--blue-ink);margin:1px 0 3px}
+.alab p{font-size:13.5px;color:var(--muted);line-height:1.45;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s, opacity .4s}
+.anat.open.roomy .alab p,.anat.open .alab.hot p{max-height:5em;opacity:1}
+.alab.hot{z-index:5}
+.alab.hot>div{background:var(--card);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px 12px;margin:-8px -12px}
+.alab.hot .an{background:var(--blue);color:#fff}
+@media (max-width:1100px){.alab p{display:none}}
+@media (max-width:860px){
+  .anat{height:auto}
+  .anat-sticky{position:static;height:auto;min-height:0;grid-template-columns:1fr;gap:10px}
+  .anat-stage{height:auto;padding-top:450px}
+  .anat-stack{left:50%;top:330px!important;width:min(200px,50vw)}
+  .anat-floor{left:50%;top:350px!important;width:min(300px,70vw)}
+  .anat-labels{position:static;display:grid;gap:14px;margin-top:8px}
+  .alab{position:relative;transform:none;opacity:1;max-width:none}
+  .alab::before{display:none}
+  .alab p{display:block;max-height:none;opacity:1}
+  .anat-ctl{display:none}
+}
+
 /* ---------- impact strip ---------- */
 .impact{max-width:var(--max);margin:clamp(14px,1.8vw,22px) auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px)}
 .impact .stat{display:flex;align-items:center;gap:16px;padding:18px 22px}
@@ -842,9 +891,32 @@ footer.site a:hover{color:var(--blue-ink)}
             <li class="card step"><span class="num">04</span><h4>Train &amp; hand over</h4><p>Your team is trained to use it, and I stay on hand after go-live.</p></li>
           </ol>
         </div>
-        <div class="center"><a class="btn blue" href="#estimate">Estimate your project</a><a class="btn soft" href="#hire">Start a project</a></div>
+        <div class="center"><a class="btn soft" href="#anatomy">See how it's built</a><a class="btn blue" href="#estimate">Estimate your project</a><a class="btn soft" href="#hire">Start a project</a></div>
       </section>
 
+  </div>
+
+  <div class="frame sheet">
+      <section class="page" id="anatomy" aria-label="How a solution is built">
+        <div class="anat" id="anat">
+          <div class="anat-sticky">
+            <div class="anat-copy">
+              <span class="eyebrow">Exploded view</span>
+              <h2>Inside a solution I build</h2>
+              <p>From the outside it's one app. Underneath, five layers work together. Scroll to take it apart.</p>
+              <div class="anat-ctl">
+                <button class="btn soft" type="button" id="anatBtn">Take it apart</button>
+                <span class="anat-meter" aria-hidden="true"><i id="anatBar"></i></span>
+              </div>
+            </div>
+            <div class="anat-stage">
+              <div class="anat-floor" aria-hidden="true"></div>
+              <div class="anat-stack" id="anatStack" role="img" aria-label="An app shown as five stacked layers: cloud and security, data, automation, insight and interface"><div class="plate p-cloud" data-i="0" style="--i:0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 62a12 12 0 0 1 2-23.8A17 17 0 0 1 64 34a13 13 0 0 1 6 25z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 52l-9 3.5v6c0 6 4 10 9 12 5-2 9-6 9-12v-6z" fill="currentColor" opacity=".9"/><path d="m46 63 3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor" opacity=".35"><circle cx="14" cy="86" r="2.4"/><circle cx="24" cy="86" r="2.4"/><circle cx="34" cy="86" r="2.4"/></g></svg></div><div class="plate p-data" data-i="1" style="--i:1"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 32h72M38 18v64" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor" opacity=".45"><rect x="44" y="40" width="34" height="5" rx="2.5"/><rect x="44" y="52" width="26" height="5" rx="2.5"/><rect x="44" y="64" width="30" height="5" rx="2.5"/><rect x="20" y="40" width="12" height="5" rx="2.5"/><rect x="20" y="52" width="12" height="5" rx="2.5"/><rect x="20" y="64" width="12" height="5" rx="2.5"/></g></svg></div><div class="plate p-flow" data-i="2" style="--i:2"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M28 30h24a8 8 0 0 1 8 8v4M60 58v4a8 8 0 0 1-8 8H30"/></g><g fill="currentColor"><rect x="12" y="22" width="18" height="16" rx="5"/><rect x="52" y="42" width="18" height="16" rx="5" opacity=".75"/><rect x="12" y="62" width="18" height="16" rx="5" opacity=".55"/><circle cx="80" cy="50" r="8"/></g><path d="M77 50l2 2 4-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="plate p-bi" data-i="3" style="--i:3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 84h72" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g fill="currentColor"><rect x="20" y="56" width="11" height="24" rx="3" opacity=".5"/><rect x="38" y="40" width="11" height="40" rx="3" opacity=".7"/><rect x="56" y="48" width="11" height="32" rx="3" opacity=".6"/><rect x="74" y="26" width="11" height="54" rx="3"/></g><path d="M18 46 40 30l18 8 24-20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="plate p-ui" data-i="4" style="--i:4"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="16" width="56" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 26h56" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor" opacity=".45"><rect x="16" y="32" width="22" height="5" rx="2.5"/><rect x="16" y="42" width="40" height="5" rx="2.5"/><rect x="16" y="50" width="30" height="5" rx="2.5"/></g><rect x="62" y="34" width="28" height="52" rx="6" fill="currentColor"/><g fill="#fff" opacity=".9"><rect x="67" y="42" width="18" height="4" rx="2"/><rect x="67" y="51" width="14" height="4" rx="2"/><rect x="67" y="72" width="18" height="8" rx="3"/></g></svg></div></div>
+              <ol class="anat-labels" id="anatLabels"><li class="alab" data-i="4" style="--i:4"><span class="an">01</span><div><b>Interface</b><small>Power Apps · React · PHP</small><p>The screens people actually touch, on phone and desktop, designed with the people who use them.</p></div></li><li class="alab" data-i="3" style="--i:3"><span class="an">02</span><div><b>Insight</b><small>Power BI</small><p>Dashboards that show the numbers before anyone has to ask.</p></div></li><li class="alab" data-i="2" style="--i:2"><span class="an">03</span><div><b>Automation</b><small>Power Automate</small><p>Approvals, reminders, PDFs and emails happen on their own.</p></div></li><li class="alab" data-i="1" style="--i:1"><span class="an">04</span><div><b>Data</b><small>SharePoint · Dataverse · MySQL</small><p>One source of truth instead of spreadsheets scattered across inboxes.</p></div></li><li class="alab" data-i="0" style="--i:0"><span class="an">05</span><div><b>Cloud &amp; security</b><small>Azure · Entra ID · DevOps</small><p>Sign-in, permissions, environments and deployments, set up properly so the rest can be trusted.</p></div></li></ol>
+            </div>
+          </div>
+        </div>
+      </section>
   </div>
 
   <div class="frame sheet">
@@ -1658,6 +1730,67 @@ footer.site a:hover{color:var(--blue-ink)}
     $("readerHire").addEventListener("click", () => closeNote());
     $("readerShare").addEventListener("click", () => copy(location.href.split("#")[0] + location.hash, null));
     fromHash();
+  })();
+
+  /* ---------- exploded view ---------- */
+  (function(){
+    const wrap = $("anat"), stack = $("anatStack"), stage = stack.parentElement;
+    const plates = [...stack.querySelectorAll(".plate")], labels = [...$("anatLabels").querySelectorAll(".alab")];
+    const N = plates.length;
+    const mobile = () => matchMedia("(max-width:860px)").matches;
+    let e = reduce ? 1 : 0, target = e, raf = 0;
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+    function layout(){
+      const W = stack.getBoundingClientRect().width || 260;
+      const gap0 = W*.06, gap1 = W*(mobile() ? .30 : .30);
+      // lift the whole stack as it opens so it stays centred
+      stack.style.setProperty("--sy", (mobile() ? 50 + e*22 : 54 + e*16) + "%");
+      stage.style.setProperty("--fy", (mobile() ? 50 + e*22 : 54 + e*16) + "%");
+      plates.forEach((p,i) => p.style.setProperty("--z", (i*(gap0 + (gap1-gap0)*e)).toFixed(1)));
+      if(mobile()) return;
+      const sr = stage.getBoundingClientRect();
+      labels.forEach(l => {
+        const i = +l.dataset.i, r = plates[i].getBoundingClientRect();
+        l.style.setProperty("--ly", (r.top + r.height/2 - sr.top).toFixed(1));
+        const o = Math.max(0, Math.min(1, (e - .35 - (N-1-i)*.08) * 3.5));
+        l.style.setProperty("--lo", o.toFixed(3));
+      });
+      wrap.classList.toggle("open", e > .92);
+      const ys = labels.map(l => parseFloat(l.style.getPropertyValue("--ly"))).sort((a,b) => a-b);
+      wrap.classList.toggle("roomy", ys.every((y,k) => k === 0 || y - ys[k-1] >= 104));
+      $("anatBar").style.width = (e*100).toFixed(1) + "%";
+      $("anatBtn").textContent = e > .6 ? "Put it back together" : "Take it apart";
+    }
+    function fromScroll(){
+      if(mobile() || reduce) return;
+      const r = wrap.getBoundingClientRect(), span = r.height - innerHeight*.8;
+      const p = Math.max(0, Math.min(1, (-r.top + innerHeight*.15) / span));
+      target = ease(Math.max(0, Math.min(1, (p - .05) / .75)));
+      if(!raf) raf = requestAnimationFrame(tick);
+    }
+    function tick(){
+      e += (target - e) * .18;
+      if(Math.abs(target - e) < .002) e = target;
+      layout();
+      raf = e === target ? 0 : requestAnimationFrame(tick);
+    }
+    addEventListener("scroll", fromScroll, {passive:true});
+    addEventListener("resize", () => { fromScroll(); layout(); });
+    $("anatBtn").addEventListener("click", () => {
+      const r = wrap.getBoundingClientRect(), top = r.top + scrollY;
+      const opening = e <= .6;
+      scrollTo({top: opening ? top + r.height - innerHeight - 40 : top - 90, behavior: reduce ? "auto" : "smooth"});
+    });
+    // hover a label or a plate to highlight its partner
+    const hot = (i, on) => { plates[i].classList.toggle("hot", on); labels.find(l => +l.dataset.i === i).classList.toggle("hot", on); };
+    labels.forEach(l => { const i = +l.dataset.i; l.addEventListener("mouseenter", () => hot(i, true)); l.addEventListener("mouseleave", () => hot(i, false)); });
+    plates.forEach((p,i) => { p.addEventListener("mouseenter", () => hot(i, true)); p.addEventListener("mouseleave", () => hot(i, false)); });
+    // phones: open once when the section comes into view
+    if("IntersectionObserver" in window){
+      new IntersectionObserver((es, ob) => es.forEach(x => { if(x.isIntersecting && mobile() && !reduce){ target = 1; if(!raf) raf = requestAnimationFrame(tick); ob.disconnect(); } }), {threshold:.35}).observe(stage);
+    }
+    if(reduce || !("IntersectionObserver" in window)) e = target = 1;
+    layout(); fromScroll();
   })();
 
   /* ---------- music staff ---------- */
