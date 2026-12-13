@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://isaacgideonpoku.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@pisagid">
-<meta name="theme-color" content="#EEF1F7">
+<meta name="theme-color" content="#040714">
 <link rel="icon" type="image/svg+xml" href="assets/logo/pisagid-icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/isaac.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<script>try{if(localStorage.getItem("igp-theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<script>try{if(localStorage.getItem("igp-theme")!=="light")document.documentElement.dataset.theme="dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <style>
 /* Layout: a loading screen hands off to one wide soft-UI frame. The frame keeps the nav and swaps "pages"
    (Home, About me, Services, Works, Credentials, Let's work) by URL hash, like the reference's stacked frames. */
@@ -37,11 +37,12 @@
   --r:24px; --max:1480px; color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --ground:#070C1C; --frame:#0C1428; --card:#111B35; --sunk:#0E1730; --ink:#EAF0FF; --muted:#97A3C4; --line:#1F2B4D;
-  --blue:#4C8DFF; --blue-ink:#7AABFF; --blue-soft:#14254A; --green:#3DD68C; --green-soft:#10302A; --amber:#F2B630; --amber-soft:#2E2612;
-  --danger:#FF8A80; --panel:linear-gradient(160deg,#121D3A,#0A1226);
-  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
-  --shadow-lg:0 2px 4px rgba(0,0,0,.3), 0 30px 60px -24px rgba(0,0,0,.7);
+  --ground:#040714; --frame:#0A1229; --card:#0F1833; --sunk:#0C1430; --ink:#EEF3FF; --muted:#98A6CB; --line:#1C2A52;
+  --blue:#5B8CFF; --blue-ink:#8FB0FF; --blue-soft:#132650; --green:#3DD68C; --green-soft:#0E2E2A; --amber:#F5B83D; --amber-soft:#2E2612;
+  --danger:#FF8A80; --panel:linear-gradient(160deg,#13204A,#0A1226);
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 14px 36px -14px rgba(0,0,0,.75);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 34px 70px -26px rgba(0,0,0,.85);
+  --glow:rgba(91,140,255,.55); --star:#CFE0FF;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -581,6 +582,54 @@ dialog.reader[open]{animation:readerIn .35s cubic-bezier(.2,.8,.2,1)}
 .r-body p,.r-body li{color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
 .r-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
 
+/* ================= IMMERSIVE 3D LAYER ================= */
+:root{--glow:rgba(31,111,235,.35);--star:#5D6886}
+.cosmos{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--ground)}
+:root[data-theme="dark"] .cosmos{background:radial-gradient(1400px 900px at 75% -15%,#0D1D4D 0%,transparent 60%),radial-gradient(900px 700px at -10% 110%,#120B33 0%,transparent 60%),var(--ground)}
+.cosmos canvas{position:absolute;inset:0;width:100%;height:100%}
+.aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:translate}
+.a1{width:640px;height:640px;left:-180px;top:6vh;background:radial-gradient(circle,#2457FF 0%,transparent 70%)}
+.a2{width:560px;height:560px;right:-140px;top:48vh;background:radial-gradient(circle,#7C3AED 0%,transparent 70%);opacity:.38}
+.a3{width:540px;height:540px;left:38%;top:105vh;background:radial-gradient(circle,#06B6D4 0%,transparent 70%);opacity:.28}
+:root:not([data-theme="dark"]) .aur{opacity:.14}
+.spot{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(91,140,255,.13),transparent 62%);translate:var(--sx,50vw) var(--sy,50vh)}
+@media (hover:hover){:root[data-theme="dark"] body:not(.loading) .spot{opacity:1}}
+
+/* glass panels */
+:root[data-theme="dark"] .frame{background:color-mix(in srgb,#0B1430 68%,transparent);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);
+  border:1px solid rgba(130,165,255,.13);box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+:root[data-theme="dark"] .card{border:1px solid rgba(130,165,255,.10)}
+:root[data-theme="dark"] .impact .stat{background:color-mix(in srgb,#0F1833 75%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+:root[data-theme="dark"] .btn.blue{box-shadow:0 0 0 1px rgba(140,175,255,.35),0 12px 34px -8px var(--glow)}
+:root[data-theme="dark"] .btn.blue:hover{box-shadow:0 0 0 1px rgba(160,190,255,.55),0 16px 44px -6px var(--glow)}
+:root[data-theme="dark"] .ptitle{background:linear-gradient(180deg,#FFFFFF 20%,#9DB8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .hello h1{text-shadow:0 0 48px rgba(91,140,255,.35)}
+:root[data-theme="dark"] .hello h1 span{-webkit-text-stroke:2px #86A8FF;text-shadow:none}
+:root[data-theme="dark"] .portrait::before{background:radial-gradient(circle at 50% 46%,rgba(91,140,255,.38),rgba(91,140,255,.10) 46%,transparent 67%);box-shadow:0 0 0 1px rgba(130,165,255,.16) inset,0 0 120px -20px rgba(91,140,255,.45)}
+:root[data-theme="dark"] #me{filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(91,140,255,.18))}
+:root[data-theme="dark"] .shot,:root[data-theme="dark"] .role .lab{border:1px solid rgba(130,165,255,.14)}
+
+/* hero as a layered 3D scene */
+#home{perspective:1500px}
+.hero{position:relative;transform-style:preserve-3d;will-change:rotate}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:46%;z-index:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(91,140,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(91,140,255,.35) 1px,transparent 1px);background-size:60px 60px;
+  background-position:var(--gx,0px) 0;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(to top,#000 10%,transparent 85%);mask:linear-gradient(to top,#000 10%,transparent 85%)}
+:root:not([data-theme="dark"]) .hero::after{opacity:.18}
+.hero>*{position:relative;z-index:1}
+.hello,.roles,#orbit,.ring,#me{will-change:translate}
+
+/* scroll depth */
+.sheet.d3{transform-origin:50% 0;will-change:transform}
+.services,.creds,.notes,.impact,.steps,.about-strip{perspective:1100px}
+.tilt{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .25s,rotate .45s cubic-bezier(.2,.8,.2,1)!important;transform-style:preserve-3d}
+.tilt.tilting{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .25s,rotate .08s linear!important}
+:root[data-theme="dark"] .tilt:hover{box-shadow:0 0 0 1px rgba(130,165,255,.25),0 30px 60px -24px rgba(0,0,0,.9),0 0 50px -20px var(--glow)}
+[data-par]{will-change:translate}
+@media (prefers-reduced-motion: reduce){.aur,.spot{display:none}.hero::after{background-position:0 0}}
+
 /* ---------- exploded view ---------- */
 .anat{position:relative;height:240vh}
 .anat-sticky{position:sticky;top:84px;height:calc(100vh - 110px);min-height:560px;display:grid;grid-template-columns:minmax(260px,.75fr) 1.6fr;gap:clamp(16px,3vw,40px);align-items:center}
@@ -715,6 +764,8 @@ footer.site a:hover{color:var(--blue-ink)}
 <!-- Google Search Console: paste the verification tag Google gives you on the next line (see README) -->
 </head>
 <body class="loading">
+<div class="cosmos" aria-hidden="true"><canvas id="stars"></canvas><i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i></div>
+<div class="spot" aria-hidden="true"></div>
 
 <div id="loader" role="status" aria-label="Loading">
   <div class="ld">
@@ -1730,6 +1781,116 @@ footer.site a:hover{color:var(--blue-ink)}
     $("readerHire").addEventListener("click", () => closeNote());
     $("readerShare").addEventListener("click", () => copy(location.href.split("#")[0] + location.hash, null));
     fromHash();
+  })();
+
+  /* ================= IMMERSIVE 3D LAYER ================= */
+  (function(){
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const small = () => innerWidth < 860;
+    let px = 0, py = 0, tx = 0, ty = 0, sy = scrollY, dirty = true;
+    /* stars on three depths */
+    const cv = $("stars"), cx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, stars = [];
+    function size(){
+      dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+      cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+      const n = Math.round(Math.min(260, W*H/6500));
+      stars = Array.from({length:n}, (_,i) => ({x:Math.random()*W, y:Math.random()*H*3, z:[.15,.35,.7][i%3], r:[.7,1.1,1.7][i%3]*(.7+Math.random()*.6), t:Math.random()*6.28}));
+      dirty = true;
+    }
+    let starCol = "#CFE0FF";
+    const readCol = () => { starCol = getComputedStyle(document.documentElement).getPropertyValue("--star").trim() || "#CFE0FF"; dirty = true; };
+    function drawStars(time){
+      cx.clearRect(0,0,W,H); cx.fillStyle = starCol;
+      const span = H*3;
+      for(const s of stars){
+        let y = (s.y - sy*s.z*.6 - ty*s.z*28) % span; if(y < 0) y += span; if(y > H+4) continue;
+        const x = s.x - tx*s.z*36;
+        cx.globalAlpha = (reduce ? .7 : .45 + .35*Math.sin(time/900 + s.t)) * (s.z + .3);
+        cx.beginPath(); cx.arc((x % W + W) % W, y, s.r, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    /* layers that move with the pointer (depth in px) */
+    const heroLayers = [[".hello",-14],["#me",10],[".ring",20],["#orbit",20],[".roles",30]].map(([q,d]) => [document.querySelector(q), d]).filter(x => x[0]);
+    const hero = document.querySelector(".hero");
+    const aur = [...document.querySelectorAll(".aur")];
+    const spot = document.querySelector(".spot");
+    /* sections that tip into place (the exploded view is left alone) */
+    const sheets = [...document.querySelectorAll(".frame.sheet")].filter(sh => !sh.querySelector("#anatomy"));
+    sheets.forEach(sh => sh.classList.add("d3"));
+    const impact = $("impact"); if(impact) impact.classList.add("d3");
+    /* elements that drift at their own depth while scrolling */
+    const parSel = [[".ptitle",-.06],[".psub",-.03],[".proc-title",-.04],[".svc:nth-child(odd)",.035],[".svc:nth-child(even)",-.02],[".cred:nth-child(odd)",.03],[".cred:nth-child(even)",-.02],
+      [".note-card:nth-child(odd)",.035],[".note-card:nth-child(even)",-.025],[".about-strip .zoomable",.05],[".mus-photo",.07],[".impact .stat:nth-child(odd)",.025],[".impact .stat:nth-child(even)",-.02]];
+    const par = [];
+    parSel.forEach(([q,f]) => document.querySelectorAll(q).forEach(el => { if(!el.closest("#anatomy")){ el.dataset.par = f; par.push([el,f]); } }));
+    let loaded = false;
+    function frame(time){
+      // ease pointer
+      tx += (px - tx)*.08; ty += (py - ty)*.08;
+      const moving = Math.abs(px - tx) > .001 || Math.abs(py - ty) > .001;
+      if(!reduce){
+        if(hero && !small()){
+          heroLayers.forEach(([el,d]) => el.style.translate = `${(tx*d).toFixed(2)}px ${(ty*d*.7 + Math.min(sy,600)*d*.012).toFixed(2)}px`);
+          const mag = Math.hypot(tx,ty);
+          hero.style.rotate = mag > .001 ? `${(-ty).toFixed(3)} ${tx.toFixed(3)} 0 ${(mag*3.2).toFixed(2)}deg` : "";
+          hero.style.setProperty("--gx", `${(-tx*30).toFixed(1)}px`);
+        }
+        aur.forEach((a,i) => a.style.translate = `${(tx*(18+i*14)).toFixed(1)}px ${(-sy*(.08+i*.06) + ty*(14+i*10)).toFixed(1)}px`);
+      }
+      drawStars(time);
+      if(!reduce) requestAnimationFrame(frame); else if(moving || dirty){ dirty = false; }
+    }
+    function onScroll(){
+      sy = scrollY;
+      if(reduce || !loaded) return;
+      const vh = innerHeight, mob = small();
+      sheets.concat(impact ? [impact] : []).forEach(sh => {
+        const r = sh.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh*.85)));
+        const k = 1 - (1 - p)*(1 - p);
+        if(k >= .999){ sh.style.transform = ""; return; }
+        const rx = (1-k)*(mob ? 7 : 14), ty2 = (1-k)*(mob ? 40 : 90), sc = .9 + .1*k;
+        sh.style.transform = `perspective(1600px) translateY(${ty2.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      });
+      if(mob) return;
+      par.forEach(([el,f]) => {
+        const r = el.getBoundingClientRect();
+        if(r.bottom < -200 || r.top > vh + 200) return;
+        el.style.translate = `0 ${((r.top + r.height/2 - vh/2)*f).toFixed(1)}px`;
+      });
+    }
+    addEventListener("scroll", () => requestAnimationFrame(onScroll), {passive:true});
+    addEventListener("resize", () => { size(); onScroll(); });
+    if(fine && !reduce){
+      addEventListener("pointermove", e => {
+        px = e.clientX/innerWidth*2 - 1; py = e.clientY/innerHeight*2 - 1;
+        spot.style.setProperty("--sx", e.clientX + "px"); spot.style.setProperty("--sy", e.clientY + "px");
+      }, {passive:true});
+      document.addEventListener("pointerleave", () => { px = 0; py = 0; });
+    } else if(!reduce){
+      // touch screens: a slow drift instead of the pointer
+      (function sway(t){ px = Math.sin(t/3200)*.35; py = Math.cos(t/4100)*.25; requestAnimationFrame(sway); })(0);
+    }
+    /* cards that tilt toward the cursor */
+    if(fine && !reduce){
+      document.querySelectorAll(".svc,.cred,.note-card,.impact .stat,.step,.kind").forEach(el => {
+        if(el.closest("#anatomy")) return;
+        el.classList.add("tilt");
+        el.addEventListener("pointermove", e => {
+          const r = el.getBoundingClientRect(), dx = (e.clientX - r.left)/r.width*2 - 1, dy = (e.clientY - r.top)/r.height*2 - 1;
+          el.classList.add("tilting"); el.style.rotate = `${(-dy).toFixed(3)} ${dx.toFixed(3)} 0 ${(Math.hypot(dx,dy)*7).toFixed(2)}deg`;
+        });
+        el.addEventListener("pointerleave", () => { el.classList.remove("tilting"); el.style.rotate = ""; });
+      });
+    }
+    new MutationObserver(readCol).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+    // start the scroll depth once the loader has gone, so the first frame is calm
+    const go = () => { loaded = true; sheets.forEach(sh => sh.style.transition = "none"); onScroll(); };
+    if(document.body.classList.contains("loading")) new MutationObserver((m, ob) => { if(!document.body.classList.contains("loading")){ ob.disconnect(); setTimeout(go, 950); } }).observe(document.body, {attributes:true, attributeFilter:["class"]});
+    else go();
+    size(); readCol(); requestAnimationFrame(frame);
   })();
 
   /* ---------- exploded view ---------- */
