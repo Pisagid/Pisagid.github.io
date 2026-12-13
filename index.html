@@ -585,7 +585,21 @@ dialog.reader[open]{animation:readerIn .35s cubic-bezier(.2,.8,.2,1)}
 /* ================= IMMERSIVE 3D LAYER ================= */
 /* no panels: everything floats on the backdrop */
 .frame,:root[data-theme="dark"] .frame{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0}
-.frame.sheet{margin-top:clamp(40px,8vw,120px)}
+.frame.sheet{margin-top:0;position:relative}
+/* one continuous page: seams instead of breaks */
+.frame.sheet>.page{padding-top:clamp(64px,8vw,112px)}
+.frame.sheet::before{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:min(760px,70%);height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--blue) 55%,transparent),transparent)}
+.frame.sheet::after{content:"";position:absolute;left:50%;top:0;translate:-50% -50%;width:7px;height:7px;border-radius:50%;pointer-events:none;
+  background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 18%,transparent),0 0 22px var(--glow)}
+/* same glass treatment for every remaining surface */
+.works,.est-q.card,.est-out.card,.staff-card,.hire>*{background:color-mix(in srgb,var(--card) 55%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--blue) 16%,transparent)!important;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* gentle, continuous reveals */
+.rv{opacity:0!important;transform:translateY(46px)!important;filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.1s ease!important}
+.rv.in{opacity:1!important;transform:none!important;filter:none}
+html{scroll-behavior:auto}
 .svc,.cred,.note-card,.impact .stat,.step,:root[data-theme="dark"] .impact .stat{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;border-top:1px solid color-mix(in srgb,var(--blue) 35%,transparent)!important}
 .svc:hover,.cred:hover,.note-card:hover,.impact .stat:hover,.step:hover,:root[data-theme="dark"] .tilt:hover{box-shadow:none!important;background:transparent!important}
 #me{filter:none!important;-webkit-mask:linear-gradient(to bottom,#000 82%,transparent);mask:linear-gradient(to bottom,#000 82%,transparent)}
@@ -1892,6 +1906,39 @@ footer.site a:hover{color:var(--blue-ink)}
     size(); readCol(); requestAnimationFrame(frame);
   })();
 
+  /* ---------- smooth scrolling ---------- */
+  (function(){
+    if(reduce || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    let target = scrollY, cur = scrollY, running = false, lastSet = -1;
+    const max = () => document.documentElement.scrollHeight - innerHeight;
+    const scrollable = el => { for(; el && el !== document.body; el = el.parentElement){ const c = getComputedStyle(el); if(/(auto|scroll)/.test(c.overflowY) && el.scrollHeight > el.clientHeight + 2) return true; } return false; };
+    function step(){
+      cur += (target - cur) * .11;
+      if(Math.abs(target - cur) < .5) cur = target;
+      lastSet = Math.round(cur); scrollTo(0, cur);
+      if(cur !== target) requestAnimationFrame(step); else running = false;
+    }
+    addEventListener("wheel", e => {
+      if(e.ctrlKey || e.defaultPrevented || scrollable(e.target) || document.querySelector("dialog[open]")) return;
+      e.preventDefault();
+      if(!running) cur = target = scrollY;
+      const d = e.deltaMode === 1 ? e.deltaY*40 : e.deltaMode === 2 ? e.deltaY*innerHeight : e.deltaY;
+      target = Math.max(0, Math.min(max(), target + d));
+      if(!running){ running = true; requestAnimationFrame(step); }
+    }, {passive:false});
+    // keyboard, links, scrollbar drags: follow whatever moved the page
+    addEventListener("scroll", () => { if(!running || Math.abs(scrollY - lastSet) > 2){ if(running && Math.abs(scrollY - lastSet) > 2){ running = false; } cur = target = scrollY; } }, {passive:true});
+    // in-page links glide instead of jumping
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#"]'); if(!a || e.defaultPrevented) return;
+      const id = a.getAttribute("href").slice(1); const el = id ? document.getElementById(id) : null; if(!el) return;
+      e.preventDefault(); history.replaceState(null, "", "#" + id);
+      const y = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      cur = scrollY; target = Math.max(0, Math.min(max(), y));
+      if(!running){ running = true; requestAnimationFrame(step); }
+    });
+  })();
+
   /* ---------- exploded view ---------- */
   (function(){
     const wrap = $("anat"), stack = $("anatStack"), stage = stack.parentElement;
@@ -2093,9 +2140,9 @@ footer.site a:hover{color:var(--blue-ink)}
       io.unobserve(e.target);
     }), {rootMargin:"0px 0px -8% 0px"});
     io.observe(imp);
-    const sel = ".sheet .ptitle,.sheet .psub,.about-photo,.about-body>div,.svc,.proc-title,.step,.works,.mus-copy,.staff-card,.cred,.hire>*";
+    const sel = ".sheet .ptitle,.sheet .psub,.about-photo,.about-body>div,.svc,.proc-title,.step,.works,.mus-copy,.mus-right,.staff-card,.cred,.note-card,.est-q,.est-out,.hire>*";
     document.querySelectorAll(sel).forEach((el, i) => {
-      if(el.getBoundingClientRect().top < innerHeight) return;
+      if(el.getBoundingClientRect().top < innerHeight || el.closest("#anatomy")) return;
       el.classList.add("rv"); el.style.transitionDelay = ((i % 3) * 80) + "ms"; io.observe(el);
     });
   })();
