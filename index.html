@@ -618,6 +618,9 @@ html.has-cur .cur{display:block}
 .cur.lab .cur-dot,.cur.link .cur-dot{opacity:0}
 .cur.text .cur-ring{opacity:0}
 .cur.hide i{opacity:0}
+html.has-cur:has(dialog[open]),html.has-cur:has(dialog[open]) body{cursor:auto}
+html.has-cur:has(dialog[open]) dialog :is(a,button,[role="button"],summary,label){cursor:pointer}
+html:has(dialog[open]) .cur{display:none!important}
 
 /* split letters */
 .split .ch{display:inline-block;transform:translateY(105%) rotate(6deg);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--i)*28ms)}
@@ -712,7 +715,7 @@ html{scroll-behavior:auto}
   -webkit-mask:linear-gradient(to top,#000 10%,transparent 85%);mask:linear-gradient(to top,#000 10%,transparent 85%)}
 :root:not([data-theme="dark"]) .hero::after{opacity:.18}
 .hero>*{position:relative;z-index:1}
-.hello,.roles,#orbit,.ring,#me{will-change:translate}
+.hello,.roles,.portrait{will-change:translate}
 
 /* scroll depth */
 .sheet.d3{transform-origin:50% 0;will-change:transform}
@@ -2009,7 +2012,7 @@ footer.site a:hover{color:var(--blue-ink)}
       cur.classList.toggle("text", !!txt);
     });
     (function loop(){
-      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      rx += (mx - rx) * .38; ry += (my - ry) * .38;
       dot.style.translate = `${mx}px ${my}px`; ring.style.translate = `${rx.toFixed(1)}px ${ry.toFixed(1)}px`;
       requestAnimationFrame(loop);
     })();
@@ -2055,7 +2058,7 @@ footer.site a:hover{color:var(--blue-ink)}
       cx.globalAlpha = 1;
     }
     /* layers that move with the pointer (depth in px) */
-    const heroLayers = [[".hello",-14],["#me",10],[".ring",20],["#orbit",20],[".roles",30]].map(([q,d]) => [document.querySelector(q), d]).filter(x => x[0]);
+    const heroLayers = [[".hello",-14],[".portrait",12],[".roles",30]].map(([q,d]) => [document.querySelector(q), d]).filter(x => x[0]);
     const hero = document.querySelector(".hero");
     const aur = [...document.querySelectorAll(".aur")];
     const spot = document.querySelector(".spot");
