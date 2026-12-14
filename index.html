@@ -665,7 +665,7 @@ html.has-cur .cur{display:block}
 .frame.sheet::after{content:"";position:absolute;left:50%;top:0;translate:-50% -50%;width:7px;height:7px;border-radius:50%;pointer-events:none;
   background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 18%,transparent),0 0 22px var(--glow)}
 /* same glass treatment for every remaining surface */
-.works,.est-q.card,.est-out.card,.staff-card,.hire>*{background:color-mix(in srgb,var(--card) 55%,transparent)!important;
+.works,.est-q.card,.est-out.card,.staff-card,.hire>*:not(.hire-side){background:color-mix(in srgb,var(--card) 55%,transparent)!important;
   border:1px solid color-mix(in srgb,var(--blue) 16%,transparent)!important;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)!important;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 /* gentle, continuous reveals */
