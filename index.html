@@ -853,6 +853,49 @@ footer.site a{color:inherit;text-decoration:none}
 footer.site a:hover{color:var(--blue-ink)}
 
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ================= IDENTITY PASS: night ink, paper, kente gold ================= */
+:root{--gold:#C98A12;--gold-ink:#8A5A06;--on-gold:#1B1404}
+:root[data-theme="dark"]{--ink:#EEE8DA;--muted:#9AA2B8;--gold:#F0B43C;--gold-ink:#F6CB6E;--glow:rgba(240,180,60,.42)}
+:root,:root[data-theme="dark"],:root:not([data-theme="dark"]){--blue:var(--gold);--blue-ink:var(--gold-ink)}
+.w-info h2{text-transform:none!important;letter-spacing:-.035em!important;line-height:.95}
+:root[data-theme="dark"]{--blue-soft:#2A2312}
+:root:not([data-theme="dark"]){--blue-soft:#F6EAD2}
+/* client-app illustrations and the exploded view keep their own blue */
+#anatomy,.w-visual,.phone,.dev,.mocks,.orbit,#orbit,.roles{--blue:#4C8DFF;--blue-ink:#7AABFF;--blue-soft:#14254A}
+:root:not([data-theme="dark"]) #anatomy,:root:not([data-theme="dark"]) .w-visual,:root:not([data-theme="dark"]) .roles{--blue:#1F6FEB;--blue-ink:#1A5FCC;--blue-soft:#E4EEFF}
+/* dark text on gold */
+.btn.blue,.socials a.main,.fc,.needs input:checked+label,.qn,.kind:has(input:checked)::after,.step .num,.menu a[aria-current],.cur.lab .cur-ring b{color:var(--on-gold)!important}
+.menu a[aria-current]{color:inherit!important}
+:root[data-theme="dark"] .btn.blue{box-shadow:0 0 0 1px rgba(255,220,150,.35),0 12px 34px -10px var(--glow)}
+::selection{background:var(--gold);color:var(--on-gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* type carries the page: big, left, sentence case */
+.ptitle{justify-content:flex-start;text-align:left;text-transform:none;letter-spacing:-.035em;line-height:.95;font-size:clamp(2.6rem,6.4vw,5.6rem);gap:0;margin:0 0 14px}
+.ptitle::before,.ptitle::after{content:none}
+:root[data-theme="dark"] .ptitle{background:none;color:var(--ink)}
+.psub{text-align:left;margin:0 0 clamp(32px,4vw,56px);max-width:52ch;font-size:1.08rem}
+.hello h1{letter-spacing:-.04em}
+:root[data-theme="dark"] .hello h1 span,.hello h1 span{-webkit-text-stroke-color:var(--gold)!important}
+:root[data-theme="dark"] .hello h1{text-shadow:none}
+/* labels in plain sentence case */
+.eyebrow:not(#anatomy *),.lbl,.w-detail .k,.ba b,.w-foot,.tr.h,.cred .lvl,.soc-lbl,.mega-k,.ld-tag,.fc{text-transform:none!important;letter-spacing:0!important;font-family:var(--body)!important;font-weight:600}
+.mega-k{font-size:1rem;color:var(--muted)}
+.ld-tag i{display:none}
+
+/* quiet structure */
+.frame.sheet::after{display:none}
+.frame.sheet::before{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 18%,transparent),transparent)}
+.svc,.cred,.note-card,.impact .stat,.step{border-top-color:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.marq-track em{color:var(--gold)}
+.mega-cta i{display:none}
+.mega-cta span{background-image:linear-gradient(90deg,var(--gold),var(--gold))}
+.mega-name{-webkit-text-stroke-color:color-mix(in srgb,var(--gold) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 16%,transparent),transparent 80%);-webkit-background-clip:text;background-clip:text}
+.sprog i{background:var(--gold);box-shadow:0 0 10px var(--glow)}
+.hire-side,:root[data-theme="dark"] .hire-side{background:linear-gradient(155deg,#16234D,#0A1330 75%)!important;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)!important}
+.hire-side .btn.blue{color:var(--on-gold)!important}
 </style>
 <!-- Google Search Console: paste the verification tag Google gives you on the next line (see README) -->
 </head>
@@ -1915,7 +1958,7 @@ footer.site a:hover{color:var(--blue-ink)}
       [...el.querySelectorAll(".wd")].forEach(w => w.setAttribute("aria-hidden", "true"));
     }
     if(!reduce){
-      const heads = [...document.querySelectorAll(".hello h1, .sheet .ptitle")].filter(h => !h.closest("#anatomy"));
+      const heads = [...document.querySelectorAll(".hello h1")].filter(h => !h.closest("#anatomy"));
       heads.forEach(split);
       const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("go"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -10% 0px"});
       const start = () => heads.forEach(h => io.observe(h));
@@ -2021,8 +2064,7 @@ footer.site a:hover{color:var(--blue-ink)}
     sheets.forEach(sh => sh.classList.add("d3"));
     const impact = $("impact"); if(impact) impact.classList.add("d3");
     /* elements that drift at their own depth while scrolling */
-    const parSel = [[".ptitle",-.06],[".psub",-.03],[".proc-title",-.04],[".svc:nth-child(odd)",.035],[".svc:nth-child(even)",-.02],[".cred:nth-child(odd)",.03],[".cred:nth-child(even)",-.02],
-      [".note-card:nth-child(odd)",.035],[".note-card:nth-child(even)",-.025],[".about-strip .zoomable",.05],[".mus-photo",.07],[".impact .stat:nth-child(odd)",.025],[".impact .stat:nth-child(even)",-.02]];
+    const parSel = [];
     const par = [];
     parSel.forEach(([q,f]) => document.querySelectorAll(q).forEach(el => { if(!el.closest("#anatomy")){ el.dataset.par = f; par.push([el,f]); } }));
     let loaded = false;
@@ -2066,7 +2108,7 @@ footer.site a:hover{color:var(--blue-ink)}
       (function sway(t){ px = Math.sin(t/3200)*.35; py = Math.cos(t/4100)*.25; requestAnimationFrame(sway); })(0);
     }
     /* cards that tilt toward the cursor */
-    if(fine && !reduce){
+    if(false){
       document.querySelectorAll(".svc,.cred,.note-card,.impact .stat,.step,.kind").forEach(el => {
         if(el.closest("#anatomy")) return;
         el.classList.add("tilt");
