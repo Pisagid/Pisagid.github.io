@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="assets/isaac.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <script>try{if(localStorage.getItem("igp-theme")!=="light")document.documentElement.dataset.theme="dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <style>
 /* Layout: a loading screen hands off to one wide soft-UI frame. The frame keeps the nav and swaps "pages"
@@ -899,6 +899,80 @@ footer.site a:hover{color:var(--blue-ink)}
 .sprog i{background:var(--gold);box-shadow:0 0 10px var(--glow)}
 .hire-side,:root[data-theme="dark"] .hire-side{background:linear-gradient(155deg,#16234D,#0A1330 75%)!important;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)!important}
 .hire-side .btn.blue{color:var(--on-gold)!important}
+
+/* ================= SIGNATURE STORY + TYPE SYSTEM ================= */
+body{font-size:17px}
+.ptitle,.hello h1,.marq-track,.mega-cta,.mega-name,.w-info h2,.ld-big{font-stretch:78%;font-variation-settings:"wdth" 78}
+.hello h1{font-size:clamp(3.6rem,8.4vw,8.4rem);line-height:.84}
+.phead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:clamp(18px,4vw,64px);
+  padding-bottom:clamp(20px,2.6vw,34px);margin-bottom:clamp(36px,5vw,72px);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.phead .ptitle{font-size:clamp(3.2rem,8.6vw,8rem);line-height:.86;margin:0}
+.phead .psub{margin:0;max-width:40ch;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.55;justify-self:end}
+@media (max-width:760px){.phead{grid-template-columns:1fr}.phead .psub{justify-self:start}}
+
+.story{height:340vh;position:relative}
+.story-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,5vw,80px)}
+.story-steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,3vh,34px)}
+.story-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:18px;opacity:.28;transition:opacity .5s}
+.story-steps li.on{opacity:1}
+.story-steps b{grid-row:span 2;font-family:var(--display);font-weight:800;font-stretch:78%;font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:.8;color:transparent;
+  -webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 55%,transparent);transition:color .4s,-webkit-text-stroke-color .4s}
+.story-steps li.on b{color:var(--gold);-webkit-text-stroke-color:var(--gold)}
+.story-steps h3{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.02em}
+.story-steps p{margin:0;color:var(--muted);max-width:38ch}
+.story-stage{position:relative;height:min(78vh,620px);display:grid;place-items:center;perspective:1400px}
+.story-shadow{position:absolute;left:50%;bottom:4%;width:60%;height:40px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(6px)}
+.morph{--w:330px;--h:450px;position:relative;width:var(--w);height:var(--h);border-radius:var(--rad,4px);transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.morph>div{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+/* paper */
+.mp-paper{background:#EFE8D6 linear-gradient(transparent 0 0);color:#2B2A33;padding:30px 28px;font-family:var(--body)}
+.mp-paper::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.5),transparent 60%),repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0 2px,transparent 2px 4px);pointer-events:none}
+.pp-head b{display:block;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+.pp-head small{display:block;font-size:11px;color:#6B6658;margin:4px 0 22px}
+.pp-line,.pp-sign{display:grid;grid-template-columns:88px 1fr;align-items:end;gap:10px;margin:0 0 16px;font-size:12px;color:#6B6658}
+.pp-line svg,.pp-sign svg{border-bottom:1px solid #A9A28F;height:24px;width:100%}
+.pp-sign{margin-top:26px}.pp-sign svg{height:42px}
+.mp-paper path{fill:none;stroke:#1C3F8F;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:calc(420px * (1 - var(--ink-p,1)))}
+.pp-stamp{position:absolute;right:26px;bottom:30px;rotate:-12deg;border:2.5px solid #B8322A;color:#B8322A;padding:6px 12px 5px;border-radius:6px;font:800 16px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.pp-stamp small{display:block;font:600 9.5px/1.3 var(--body);letter-spacing:0;text-transform:none}
+.pp-scan{position:absolute;left:0;right:0;top:var(--scan,-10%);height:3px;background:var(--gold);box-shadow:0 0 18px 4px color-mix(in srgb,var(--gold) 60%,transparent);opacity:var(--scan-o,0)}
+/* spreadsheet */
+.mp-sheet{background:#F7F8FA;color:#1F2430;font:500 11.5px/1 var(--body);opacity:0}
+.sh-bar{display:flex;align-items:center;gap:5px;padding:11px 12px;background:#E9ECF2;border-bottom:1px solid #D5DAE3}
+.sh-bar i{width:8px;height:8px;border-radius:50%;background:#C7CDD8}
+.sh-bar span{margin-left:8px;color:#5B6273;font-size:10.5px}
+.sr{display:grid;grid-template-columns:1.4fr 1fr .8fr 1fr;border-bottom:1px solid #DDE2EA;transform:translateY(calc((1 - var(--t2,0)) * (14px + var(--r,0) * 10px)));opacity:calc(var(--t2,0) * 1.6 - var(--r,0) * .12)}
+.sr span{padding:12px 9px;border-right:1px solid #DDE2EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr.sh{background:#2F7D4F;color:#fff;font-weight:700;opacity:1;transform:none}
+.sr .st{color:#9A6A00}
+/* app */
+.mp-app{background:linear-gradient(170deg,#121C3E,#0A1130);color:#EEE8DA;padding:16px 18px;opacity:0;font-family:var(--body);box-shadow:inset 0 0 0 9px #05080F,inset 0 0 0 10px #2A3354}
+.ap-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;padding:8px 8px 0}
+.ap-top i{width:70px;height:20px;border-radius:12px;background:#05080F;position:absolute;left:50%;top:14px;translate:-50% 0}
+.ap-head{padding:22px 6px 14px}.ap-head small{color:#9AA2B8;font-size:11px}.ap-head b{display:block;font:800 26px/1.05 var(--display);letter-spacing:-.02em}
+.ap-f,.ap-trail,.ap-btn{margin:0 6px 10px;opacity:calc(var(--t3,0) * 2.2 - var(--k) * .28);transform:translateY(calc((1 - min(1, var(--t3,0) * 1.6)) * 18px))}
+.ap-f{background:#18234A;border:1px solid #26325C;border-radius:12px;padding:9px 12px}
+.ap-f small{display:block;color:#9AA2B8;font-size:10px;margin-bottom:3px}.ap-f span{font-size:13.5px;font-weight:600}
+.ap-trail{display:flex;align-items:center;gap:6px;font-size:10px;color:#9AA2B8;padding:6px 2px}
+.ap-trail .d{width:9px;height:9px;border-radius:50%;background:#2A3354}.ap-trail .ok{background:#3DD68C}.ap-trail .go{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+.ap-btn{background:var(--gold);color:#1B1404;text-align:center;border-radius:12px;padding:12px;font-weight:700;font-size:13.5px}
+.ap-ok{position:absolute;left:50%;top:44%;translate:-50% -50%;scale:var(--ok-s,0);opacity:var(--ok-o,0);rotate:-8deg;border:3px solid var(--gold);color:var(--gold);border-radius:12px;padding:10px 18px 8px;text-align:center;
+  background:rgba(10,17,48,.82);backdrop-filter:blur(4px);box-shadow:0 0 40px -6px var(--glow);transition:scale .45s cubic-bezier(.3,1.6,.4,1),opacity .3s}
+.ap-ok b{display:block;font:800 26px/1 var(--display);text-transform:uppercase;letter-spacing:.06em}.ap-ok small{font-size:11px;color:#EEE8DA}
+@media (max-width:860px){
+  .story{height:320vh}
+  .story-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:76px;gap:6px}
+  .story-steps{position:relative;min-height:118px}
+  .story-steps li{position:absolute;inset:0;opacity:0}.story-steps li.on{opacity:1}
+  .story-stage{height:62vh}
+  .morph{--w:262px;--h:372px}
+  .mp-paper{padding:22px 20px}.pp-line{grid-template-columns:74px 1fr}
+  .pp-line,.pp-sign{margin-bottom:12px}.pp-sign{margin-top:16px}
+  .pp-stamp{right:14px;bottom:12px;font-size:13px;padding:5px 9px 4px}
+  .ap-head{padding:16px 6px 10px}.ap-head b{font-size:22px}.ap-f{padding:7px 10px}.ap-f,.ap-trail,.ap-btn{margin-bottom:8px}
+}
+@media (prefers-reduced-motion: reduce){.story{height:auto}.story-pin{position:relative;height:auto;padding:40px 0}}
 </style>
 <!-- Google Search Console: paste the verification tag Google gives you on the next line (see README) -->
 </head>
@@ -982,6 +1056,52 @@ footer.site a:hover{color:var(--blue-ink)}
     <div class="card stat"><b data-count="2">2</b><span>Expert-level: DevOps &amp; Solution Architect</span></div>
     <div class="card stat"><b data-count="10" data-suffix="+">10+</b><span>years in IT, since 2012</span></div>
     <div class="card stat"><b data-count="15">15</b><span>apps &amp; systems built or in progress</span></div>
+  </div>
+
+  <div class="frame sheet story-frame">
+      <section class="page" id="story" aria-label="From paper to app">
+        <h2 class="ptitle">From paper to app</h2>
+        <p class="psub">The same change I make for teams again and again: a form that lived on paper becomes an app people tap.</p>
+        <div class="story" id="storyRun">
+          <div class="story-pin">
+            <ol class="story-steps" id="storySteps">
+              <li class="on"><b>1</b><h3>On paper</h3><p>Someone fills a form by hand, walks it to an office and waits days for a signature.</p></li>
+              <li><b>2</b><h3>In a spreadsheet</h3><p>Someone else re-types it. Copies drift apart and nobody is sure which one is current.</p></li>
+              <li><b>3</b><h3>In an app</h3><p>Staff fill it on their phone. The right manager approves in one tap, and every step is on record.</p></li>
+            </ol>
+            <div class="story-stage" aria-hidden="true">
+              <div class="morph" id="morph">
+                <div class="mp-paper">
+                  <div class="pp-head"><b>Leave request form</b><small>Form HR-07 · fill in block letters</small></div>
+                  <div class="pp-line"><span>Name</span><svg viewBox="0 0 160 22"><path d="M4 16c8-10 12-10 14 0s6-12 10-2 4 6 9-4c3 8 7 8 11 1m6 4c5-9 9-9 12 0 2-6 6-8 9 0m8-2c4-6 8-6 10 1 3-5 7-6 10 0"/></svg></div>
+                  <div class="pp-line"><span>Department</span><svg viewBox="0 0 160 22"><path d="M4 15c6-8 10-9 13 0 3-7 7-8 10 0m6-1c4-7 9-7 11 0 3-6 7-6 9 1 4-8 8-8 11 0"/></svg></div>
+                  <div class="pp-line"><span>From / to</span><svg viewBox="0 0 160 22"><path d="M4 15l6-9 2 10m8-6c4-4 8 2 4 6m10-9v10m10-10c-6 0-6 10 0 10m14-10h10m-5 0v10"/></svg></div>
+                  <div class="pp-line"><span>Reason</span><svg viewBox="0 0 160 22"><path d="M4 15c5-8 9-8 12 0 2-6 6-7 9 0 3-6 7-7 10 1m6-2c5-7 9-7 12 0 3-5 6-6 9 0 4-7 8-7 11 0 3-5 7-5 9 1"/></svg></div>
+                  <div class="pp-sign"><span>Signature</span><svg viewBox="0 0 140 40"><path d="M6 28c10-22 16-22 14-4-1 10 10-18 16-14 5 4-4 14 4 12 9-2 12-16 20-14 6 2-6 16 4 14 12-3 20-10 36-8 12 2 20 0 30-6"/></svg></div>
+                  <div class="pp-stamp">Received<small>3 days later</small></div>
+                  <i class="pp-scan"></i>
+                </div>
+                <div class="mp-sheet">
+                  <div class="sh-bar"><i></i><i></i><i></i><span>leave_requests_FINAL_v3.xlsx</span></div>
+                  <div class="sr sh"><span>Name</span><span>Date</span><span>Days</span><span>Status</span></div>
+                  <div class="sr" style="--r:0"><span>Ama Mensah</span><span>12 Feb</span><span>3 days</span><span class="st">Pending</span></div><div class="sr" style="--r:1"><span>K. Owusu</span><span>14 Feb</span><span>1 day</span><span class="st">Signed</span></div><div class="sr" style="--r:2"><span>E. Asante</span><span>20 Feb</span><span>5 days</span><span class="st">Pending</span></div><div class="sr" style="--r:3"><span>Y. Boateng</span><span>2 Mar</span><span>2 days</span><span class="st">Lost?</span></div><div class="sr" style="--r:4"><span>A. Darko</span><span>9 Mar</span><span>4 days</span><span class="st">Signed</span></div><div class="sr" style="--r:5"><span>N. Addo</span><span>11 Mar</span><span>1 day</span><span class="st">Pending</span></div>
+                </div>
+                <div class="mp-app">
+                  <div class="ap-top"><span>9:41</span><i></i></div>
+                  <div class="ap-head"><small>Leave</small><b>New request</b></div>
+                  <div class="ap-f" style="--k:0"><small>Name</small><span>Ama Mensah</span></div>
+                  <div class="ap-f" style="--k:1"><small>Dates</small><span>12 – 14 Feb</span></div>
+                  <div class="ap-f" style="--k:2"><small>Reason</small><span>Family event</span></div>
+                  <div class="ap-trail" style="--k:3"><span class="d ok"></span><small>Sent</small><span class="d ok"></span><small>Line manager</small><span class="d go"></span><small>HR</small></div>
+                  <div class="ap-btn" style="--k:4">Send for approval</div>
+                  <div class="ap-ok"><b>Approved</b><small>in 4 minutes</small></div>
+                </div>
+              </div>
+              <div class="story-shadow"></div>
+            </div>
+          </div>
+        </div>
+      </section>
   </div>
 
   <div class="marq" aria-hidden="true">
@@ -1936,6 +2056,55 @@ footer.site a:hover{color:var(--blue-ink)}
     $("readerShare").addEventListener("click", () => copy(location.href.split("#")[0] + location.hash, null));
     fromHash();
   })();
+
+  /* ================= SIGNATURE STORY ================= */
+  (function(){
+    const run = $("storyRun"), morph = $("morph"), steps = [...$("storySteps").children];
+    const paper = morph.querySelector(".mp-paper"), sheet = morph.querySelector(".mp-sheet"), app = morph.querySelector(".mp-app");
+    const cl = v => Math.max(0, Math.min(1, v)), ease = t => t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2, mix = (a,b,t) => a + (b-a)*t;
+    const mob = () => innerWidth < 860;
+    function draw(p){
+      const t1 = cl((p - .02) / .28), t2 = cl((p - .36) / .22), t3 = cl((p - .64) / .22), ok = p > .9;
+      const e1 = ease(t1), e2 = ease(t2), e3 = ease(t3);
+      const w0 = mob() ? 262 : 330, h0 = mob() ? 372 : 450, w3 = mob() ? 214 : 270, h3 = mob() ? 392 : 520;
+      // lying on a desk -> held up to the camera -> becomes a phone
+      const rx = mix(52, 0, e1), rz = mix(-14, 0, e1) + mix(0, 4, e2) * (1 - e3), ry = mix(0, -10, e2) * (1 - e3);
+      const sc = mix(.82, 1, e1);
+      morph.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+      morph.style.setProperty("--w", mix(w0, w3, e3) + "px");
+      morph.style.setProperty("--h", mix(h0, h3, e3) + "px");
+      morph.style.setProperty("--rad", mix(4, mix(10, 40, e3), Math.max(e2, e3)) + "px");
+      paper.style.setProperty("--ink-p", cl(p / .12 + .15));
+      paper.style.setProperty("--scan", (mix(-5, 105, cl((t1 - .55) / .45))) + "%");
+      paper.style.setProperty("--scan-o", t1 > .55 && t1 < 1 ? 1 : 0);
+      paper.style.opacity = 1 - e2;
+      sheet.style.opacity = Math.min(e2 * 1.4, 1) * (1 - e3);
+      sheet.style.setProperty("--t2", e2);
+      app.style.opacity = Math.min(e3 * 1.5, 1);
+      app.style.setProperty("--t3", e3);
+      app.style.setProperty("--ok-s", ok ? 1 : .4); app.style.setProperty("--ok-o", ok ? 1 : 0);
+      const k = p < .34 ? 0 : p < .62 ? 1 : 2;
+      steps.forEach((li, i) => li.classList.toggle("on", i === k));
+    }
+    if(reduce){ draw(1); return; }
+    let queued = false;
+    function onScroll(){
+      queued = false;
+      const r = run.getBoundingClientRect(), span = r.height - innerHeight;
+      draw(cl(-r.top / Math.max(1, span)));
+    }
+    addEventListener("scroll", () => { if(!queued){ queued = true; requestAnimationFrame(onScroll); } }, {passive:true});
+    addEventListener("resize", onScroll);
+    onScroll();
+  })();
+
+  /* ---------- section headings: title and intro side by side ---------- */
+  document.querySelectorAll(".sheet .ptitle").forEach(t => {
+    const sub = t.nextElementSibling;
+    if(t.closest("#anatomy") || !sub || !sub.classList.contains("psub")) return;
+    const wrap = document.createElement("div"); wrap.className = "phead";
+    t.before(wrap); wrap.append(t, sub);
+  });
 
   /* ================= AWWWARDS LAYER ================= */
   (function(){
